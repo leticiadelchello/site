@@ -1,14 +1,856 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teste</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Férias Beatriz de Sene Cavalari Delchello</title>
+  <style>
+    :root {
+      --yellow: #ffd400;
+      --yellow-bright: #ffea66;
+      --yellow-deep: #e6b800;
+      --black: #0f0f0f;
+      --black-soft: #1d1d1d;
+      --white: #ffffff;
+      --off-white: #f7f7f7;
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--black);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 212, 0, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 82%, rgba(255, 212, 0, 0.12), transparent 46%),
+        linear-gradient(160deg, #161616 0%, #090909 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-top: 8px solid var(--yellow);
+      border-radius: 24px;
+      padding: 46px 38px 44px;
+      text-align: center;
+      box-shadow:
+        var(--shadow),
+        0 0 0 1px rgba(255, 212, 0, 0.25);
+    }
+
+    .card.is-celebrating {
+      animation: cardCelebrate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardCelebrate {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
+    .vacation-icon {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 22px;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.16));
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 36px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      min-height: 58px;
+    }
+
+    .btn-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      position: relative;
+      appearance: none;
+      border: 2px solid var(--black);
+      border-radius: 14px;
+      padding: 15px 34px;
+      min-width: 136px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    /* Botão CLARO - destaque amarelo com brilho de estrelas */
+    .btn-claro {
+      background: linear-gradient(135deg, var(--yellow-bright) 0%, var(--yellow) 55%, var(--yellow-deep) 100%);
+      color: var(--black);
+      box-shadow: 0 10px 24px rgba(230, 184, 0, 0.35);
+      overflow: visible;
+      isolation: isolate;
+    }
+
+    .btn-claro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.85) 45%,
+        rgba(255, 255, 255, 0.95) 50%,
+        transparent 68%
+      );
+      background-size: 240% 100%;
+      background-position: 140% 0;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .btn-claro::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 18px;
+      background: radial-gradient(circle, rgba(255, 234, 102, 0.9) 0%, rgba(255, 212, 0, 0.5) 48%, transparent 74%);
+      opacity: 0;
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.25s ease;
+    }
+
+    .btn-claro:hover,
+    .btn-claro.is-sparkling {
+      transform: translateY(-3px) scale(1.05);
+      background: linear-gradient(135deg, #fff4a3 0%, var(--yellow) 50%, var(--yellow-bright) 100%);
+      color: var(--black);
+      box-shadow:
+        0 0 18px rgba(255, 212, 0, 0.95),
+        0 0 38px rgba(255, 212, 0, 0.65),
+        0 10px 26px rgba(0, 0, 0, 0.22);
+      animation: starPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    .btn-claro:hover::before,
+    .btn-claro.is-sparkling::before {
+      opacity: 1;
+      animation: shimmerSweep 1.15s ease-in-out infinite;
+    }
+
+    .btn-claro:hover::after,
+    .btn-claro.is-sparkling::after {
+      opacity: 1;
+    }
+
+    .btn-claro:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-claro .btn-label {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes starPulse {
+      from {
+        box-shadow:
+          0 0 14px rgba(255, 212, 0, 0.8),
+          0 0 30px rgba(255, 212, 0, 0.5),
+          0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+      to {
+        box-shadow:
+          0 0 24px rgba(255, 234, 102, 1),
+          0 0 48px rgba(255, 212, 0, 0.85),
+          0 12px 28px rgba(0, 0, 0, 0.24);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% { background-position: 140% 0; }
+      100% { background-position: -140% 0; }
+    }
+
+    /* Estrelinhas geradas no hover / clique do botão CLARO */
+    .sparkle-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+      width: var(--size, 18px);
+      height: var(--size, 18px);
+      transform: translate(-50%, -50%) scale(0) rotate(0deg);
+      animation: starTwinkle var(--duration, 850ms) ease-out forwards;
+      filter: drop-shadow(0 0 6px rgba(255, 212, 0, 0.95));
+    }
+
+    @keyframes starTwinkle {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.15) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px) * 0.35), calc(-50% + var(--dy, 0px) * 0.35)) scale(1.15) rotate(45deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0) rotate(135deg);
+      }
+    }
+
+    /* Botão NÃO - sempre foge do mouse */
+    .btn-nao {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+      cursor: not-allowed;
+      touch-action: none;
+      z-index: 50;
+    }
+
+    .btn-nao.escaped {
+      position: fixed;
+      margin: 0;
+      transition: left 0.14s cubic-bezier(0.22, 1, 0.36, 1), top 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vacation-icon {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 22px 34px;
+      }
+
+      .btn {
+        min-width: 118px;
+        padding: 14px 24px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Olá, mundo!</h1>
-    <h2>Teste subindo site na Vercel</h2>
-    <p>Parece que deu bom</p>
-    
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+  <main class="card" id="card">
+    <svg class="vacation-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <!-- Fundo circular -->
+      <circle cx="60" cy="60" r="52" fill="#0f0f0f" />
+      <!-- Raios do sol -->
+      <g stroke="#ffd400" stroke-width="5" stroke-linecap="round">
+        <line x1="60" y1="20" x2="60" y2="28" />
+        <line x1="60" y1="92" x2="60" y2="100" />
+        <line x1="20" y1="60" x2="28" y2="60" />
+        <line x1="92" y1="60" x2="100" y2="60" />
+        <line x1="31.7" y1="31.7" x2="37.4" y2="37.4" />
+        <line x1="82.6" y1="82.6" x2="88.3" y2="88.3" />
+        <line x1="88.3" y1="31.7" x2="82.6" y2="37.4" />
+        <line x1="37.4" y1="82.6" x2="31.7" y2="88.3" />
+      </g>
+      <!-- Sol -->
+      <circle cx="60" cy="60" r="24" fill="#ffd400" />
+      <!-- Brilho -->
+      <path d="M49 48A14 14 0 0 1 65 44" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+      <!-- Óculos escuros estilosos -->
+      <rect x="43" y="54" width="14" height="10" rx="4" fill="#0f0f0f" />
+      <rect x="63" y="54" width="14" height="10" rx="4" fill="#0f0f0f" />
+      <path d="M57 57.5H63" stroke="#0f0f0f" stroke-width="3" stroke-linecap="round" />
+      <path d="M46.5 57.5L51 57.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+      <path d="M66.5 57.5L71 57.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+      <!-- Sorriso -->
+      <path d="M52 70C55 73.5 65 73.5 68 70" stroke="#0f0f0f" stroke-width="3" stroke-linecap="round" />
+    </svg>
+
+    <h1>Férias Beatriz de Sene Cavalari Delchello 11/01/2027 à 25/01/2027. Todos de acordo?</h1>
+
+    <div class="buttons" id="buttons">
+      <button type="button" class="btn btn-claro" id="btnClaro">
+        <span class="btn-label">CLARO</span>
+      </button>
+      <span class="btn-slot" id="naoSlot">
+        <button type="button" class="btn btn-nao" id="btnNao" tabindex="-1" aria-disabled="true">NÃO</button>
+      </span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const card = document.getElementById("card");
+      const btnClaro = document.getElementById("btnClaro");
+      const btnNao = document.getElementById("btnNao");
+      const naoSlot = document.getElementById("naoSlot");
+      const canvas = document.getElementById("fireworksCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const starColors = ["#fff8c4", "#ffea66", "#ffd400", "#ffffff", "#e6b800"];
+      const fireworkColors = ["#ffd400", "#ffea66", "#ffffff", "#fff5b8", "#e6b800"];
+
+      let sparkleTimer = null;
+      let naoEscaped = false;
+      let lastPointerX = -9999;
+      let lastPointerY = -9999;
+      let lastDodgeTime = 0;
+
+      // Ajusta o canvas ao tamanho da janela com nitidez em telas retina
+      let viewWidth = window.innerWidth;
+      let viewHeight = window.innerHeight;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewWidth = window.innerWidth;
+        viewHeight = window.innerHeight;
+        canvas.width = Math.floor(viewWidth * dpr);
+        canvas.height = Math.floor(viewHeight * dpr);
+        canvas.style.width = `${viewWidth}px`;
+        canvas.style.height = `${viewHeight}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+
+      // Sistema de fogos de artifício no canvas transparente
+      const rockets = [];
+      const particles = [];
+      const flashes = [];
+      let animationFrameId = null;
+
+      function randomBetween(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function pickColor(palette) {
+        return palette[Math.floor(Math.random() * palette.length)];
+      }
+
+      function launchRocket(targetX, targetY) {
+        const startX = typeof targetX === "number"
+          ? targetX + randomBetween(-70, 70)
+          : randomBetween(viewWidth * 0.14, viewWidth * 0.86);
+        const startY = viewHeight + 12;
+        const burstX = typeof targetX === "number"
+          ? targetX
+          : randomBetween(viewWidth * 0.14, viewWidth * 0.86);
+        const burstY = typeof targetY === "number"
+          ? targetY
+          : randomBetween(viewHeight * 0.14, viewHeight * 0.48);
+
+        const duration = randomBetween(34, 48);
+        rockets.push({
+          x: startX,
+          y: startY,
+          vx: (burstX - startX) / duration,
+          vy: (burstY - startY) / duration,
+          targetY: burstY,
+          color: pickColor(fireworkColors),
+          trail: [],
+          age: 0,
+          maxAge: duration,
+        });
+
+        ensureAnimationLoop();
+      }
+
+      function explode(x, y, baseColor) {
+        flashes.push({
+          x,
+          y,
+          radius: 8,
+          maxRadius: randomBetween(65, 110),
+          alpha: 0.9,
+          color: baseColor === "#ffffff" ? "#ffffff" : "#ffea66",
+        });
+
+        const count = Math.floor(randomBetween(46, 72));
+        const ringMode = Math.random() < 0.35;
+
+        for (let i = 0; i < count; i++) {
+          const angle = ringMode
+            ? (Math.PI * 2 * i) / count + randomBetween(-0.08, 0.08)
+            : Math.random() * Math.PI * 2;
+          const speed = ringMode
+            ? randomBetween(3.8, 5.4)
+            : randomBetween(1.6, 6.8);
+          const color = Math.random() < 0.55 ? baseColor : pickColor(fireworkColors);
+
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: randomBetween(0.055, 0.095),
+            drag: randomBetween(0.955, 0.978),
+            size: randomBetween(2.0, 3.8),
+            color,
+            alpha: 1,
+            decay: randomBetween(0.011, 0.022),
+            twinkle: Math.random() < 0.5,
+            trail: [],
+          });
+        }
+
+        // Pontinhos pretos contrastantes/confetes sutis para completar a paleta
+        for (let i = 0; i < 10; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = randomBetween(1.4, 4.4);
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            gravity: 0.1,
+            drag: 0.96,
+            size: randomBetween(2.2, 3.4),
+            color: "#111111",
+            outline: "#ffd400",
+            alpha: 1,
+            decay: randomBetween(0.014, 0.024),
+            twinkle: false,
+            trail: [],
+          });
+        }
+
+        ensureAnimationLoop();
+      }
+
+      function triggerFireworksShow() {
+        card.classList.remove("is-celebrating");
+        void card.offsetWidth;
+        card.classList.add("is-celebrating");
+
+        const rect = btnClaro.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        // Explosão imediata em volta do botão CLARO
+        explode(originX, originY, "#ffd400");
+
+        // Sequência de fogos de artifício por toda a tela
+        const waves = [
+          { delay: 80, x: viewWidth * 0.22, y: viewHeight * 0.26 },
+          { delay: 180, x: viewWidth * 0.78, y: viewHeight * 0.24 },
+          { delay: 360, x: viewWidth * 0.5, y: viewHeight * 0.18 },
+          { delay: 580, x: viewWidth * 0.3, y: viewHeight * 0.34 },
+          { delay: 780, x: viewWidth * 0.72, y: viewHeight * 0.32 },
+          { delay: 1050, x: viewWidth * 0.18, y: viewHeight * 0.22 },
+          { delay: 1280, x: viewWidth * 0.82, y: viewHeight * 0.28 },
+          { delay: 1580, x: viewWidth * 0.45, y: viewHeight * 0.2 },
+          { delay: 1880, x: viewWidth * 0.62, y: viewHeight * 0.24 },
+        ];
+
+        waves.forEach((wave) => {
+          window.setTimeout(() => {
+            launchRocket(wave.x, wave.y);
+          }, wave.delay);
+        });
+      }
+
+      function ensureAnimationLoop() {
+        if (animationFrameId === null) {
+          animationFrameId = window.requestAnimationFrame(renderFireworks);
+        }
+      }
+
+      function renderFireworks() {
+        ctx.clearRect(0, 0, viewWidth, viewHeight);
+
+        // Flashes de explosão
+        for (let i = flashes.length - 1; i >= 0; i--) {
+          const f = flashes[i];
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha * 0.9})`);
+          grad.addColorStop(0.45, `rgba(255, 212, 0, ${f.alpha * 0.55})`);
+          grad.addColorStop(1, "rgba(255, 212, 0, 0)");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          f.radius += (f.maxRadius - f.radius) * 0.18;
+          f.alpha -= 0.055;
+          if (f.alpha <= 0.01) {
+            flashes.splice(i, 1);
+          }
+        }
+
+        // Foguetes subindo
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 10) {
+            r.trail.shift();
+          }
+
+          if (r.trail.length > 1) {
+            for (let t = 1; t < r.trail.length; t++) {
+              const alpha = t / r.trail.length;
+              ctx.strokeStyle = `rgba(255, 224, 71, ${alpha * 0.85})`;
+              ctx.lineWidth = 2.6 * alpha;
+              ctx.beginPath();
+              ctx.moveTo(r.trail[t - 1].x, r.trail[t - 1].y);
+              ctx.lineTo(r.trail[t].x, r.trail[t].y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          r.x += r.vx;
+          r.y += r.vy;
+          r.age += 1;
+
+          if (r.age >= r.maxAge || r.y <= r.targetY) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Partículas da explosão
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 6) {
+            p.trail.shift();
+          }
+
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0.01) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          const twinkleFactor = p.twinkle ? 0.65 + Math.random() * 0.35 : 1;
+          const drawAlpha = Math.max(0, Math.min(1, p.alpha * twinkleFactor));
+
+          if (!p.outline && p.trail.length > 1) {
+            ctx.save();
+            ctx.globalAlpha = drawAlpha * 0.55;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.size * 0.7;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let t = 1; t < p.trail.length; t++) {
+              ctx.lineTo(p.trail[t].x, p.trail[t].y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.globalAlpha = drawAlpha;
+          if (!p.outline) {
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = p.color;
+          }
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.outline) {
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = p.outline;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        if (rockets.length > 0 || particles.length > 0 || flashes.length > 0) {
+          animationFrameId = window.requestAnimationFrame(renderFireworks);
+        } else {
+          ctx.clearRect(0, 0, viewWidth, viewHeight);
+          animationFrameId = null;
+        }
+      }
+
+      // Estrelinhas no hover do botão CLARO
+      function createStarSVG(color) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute(
+          "d",
+          "M12 1.5L14.4 8.6L21.5 11L14.4 13.4L12 20.5L9.6 13.4L2.5 11L9.6 8.6L12 1.5Z"
+        );
+        path.setAttribute("fill", color);
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function spawnStar(targetEl, burst) {
+        const rect = targetEl.getBoundingClientRect();
+        const star = createStarSVG(pickColor(starColors));
+        star.classList.add("sparkle-star");
+
+        const pad = burst ? 26 : 16;
+        const x = rect.left - pad + Math.random() * (rect.width + pad * 2);
+        const y = rect.top - pad + Math.random() * (rect.height + pad * 2);
+        const angle = Math.atan2(y - (rect.top + rect.height / 2), x - (rect.left + rect.width / 2));
+        const distance = burst ? 36 + Math.random() * 58 : 14 + Math.random() * 28;
+        const size = burst ? 14 + Math.random() * 18 : 10 + Math.random() * 14;
+        const duration = burst ? 700 + Math.random() * 450 : 600 + Math.random() * 350;
+
+        star.style.left = `${x}px`;
+        star.style.top = `${y}px`;
+        star.style.setProperty("--size", `${size}px`);
+        star.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        star.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+        star.style.setProperty("--duration", `${duration}ms`);
+
+        document.body.appendChild(star);
+        star.addEventListener("animationend", () => star.remove(), { once: true });
+      }
+
+      function startSparkles() {
+        btnClaro.classList.add("is-sparkling");
+        for (let i = 0; i < 6; i++) {
+          spawnStar(btnClaro, false);
+        }
+        if (sparkleTimer === null) {
+          sparkleTimer = window.setInterval(() => {
+            spawnStar(btnClaro, false);
+            spawnStar(btnClaro, false);
+          }, 120);
+        }
+      }
+
+      function stopSparkles() {
+        btnClaro.classList.remove("is-sparkling");
+        if (sparkleTimer !== null) {
+          window.clearInterval(sparkleTimer);
+          sparkleTimer = null;
+        }
+      }
+
+      btnClaro.addEventListener("mouseenter", startSparkles);
+      btnClaro.addEventListener("mouseleave", stopSparkles);
+      btnClaro.addEventListener("focus", startSparkles);
+      btnClaro.addEventListener("blur", stopSparkles);
+      btnClaro.addEventListener("click", () => {
+        triggerFireworksShow();
+        for (let i = 0; i < 18; i++) {
+          window.setTimeout(() => spawnStar(btnClaro, true), i * 22);
+        }
+      });
+
+      // Lógica do botão NÃO fugindo do mouse
+      function rectsOverlap(a, b, gap) {
+        return !(
+          a.right + gap < b.left ||
+          a.left - gap > b.right ||
+          a.bottom + gap < b.top ||
+          a.top - gap > b.bottom
+        );
+      }
+
+      function moveNaoAway(pointerX, pointerY) {
+        const currentRect = btnNao.getBoundingClientRect();
+        const width = currentRect.width;
+        const height = currentRect.height;
+
+        if (!naoEscaped) {
+          // Reserva o espaço original para que CLARO não mude de lugar
+          // e move o botão para o body para que position: fixed use sempre a viewport
+          naoSlot.style.width = `${width}px`;
+          naoSlot.style.height = `${height}px`;
+          document.body.appendChild(btnNao);
+          btnNao.style.left = `${currentRect.left}px`;
+          btnNao.style.top = `${currentRect.top}px`;
+          btnNao.classList.add("escaped");
+          void btnNao.offsetWidth;
+          naoEscaped = true;
+        }
+
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - width - margin);
+        const maxY = Math.max(margin, window.innerHeight - height - margin);
+        const claroRect = btnClaro.getBoundingClientRect();
+        const px = typeof pointerX === "number" ? pointerX : lastPointerX;
+        const py = typeof pointerY === "number" ? pointerY : lastPointerY;
+
+        let bestX = margin;
+        let bestY = margin;
+        let bestScore = -1;
+
+        for (let i = 0; i < 50; i++) {
+          const x = margin + Math.random() * (maxX - margin);
+          const y = margin + Math.random() * (maxY - margin);
+          const candidate = {
+            left: x,
+            top: y,
+            right: x + width,
+            bottom: y + height,
+          };
+
+          const distFromCurrent = Math.hypot(x - currentRect.left, y - currentRect.top);
+          const distFromPointer =
+            px >= 0 && py >= 0
+              ? Math.hypot(x + width / 2 - px, y + height / 2 - py)
+              : 9999;
+
+          const hitsClaroButton = rectsOverlap(candidate, claroRect, 14);
+
+          if (!hitsClaroButton && distFromPointer >= 150 && distFromCurrent >= 110) {
+            bestX = x;
+            bestY = y;
+            bestScore = Infinity;
+            break;
+          }
+
+          if (!hitsClaroButton) {
+            const score = distFromPointer + distFromCurrent * 0.4;
+            if (score > bestScore) {
+              bestScore = score;
+              bestX = x;
+              bestY = y;
+            }
+          }
+        }
+
+        btnNao.style.left = `${Math.round(bestX)}px`;
+        btnNao.style.top = `${Math.round(bestY)}px`;
+      }
+
+      function dodgeEvent(event) {
+        if (event.cancelable) {
+          event.preventDefault();
+        }
+        event.stopPropagation();
+
+        let px = lastPointerX;
+        let py = lastPointerY;
+        if (event.touches && event.touches[0]) {
+          px = event.touches[0].clientX;
+          py = event.touches[0].clientY;
+        } else if (typeof event.clientX === "number" && typeof event.clientY === "number") {
+          px = event.clientX;
+          py = event.clientY;
+        }
+
+        btnNao.blur();
+        const now = performance.now();
+        const isDuplicateEnter =
+          (event.type === "mouseenter" || event.type === "mouseover") &&
+          now - lastDodgeTime < 45;
+        if (!isDuplicateEnter) {
+          lastDodgeTime = now;
+          moveNaoAway(px, py);
+        }
+      }
+
+      ["pointerenter", "mouseenter", "mouseover", "pointerdown", "mousedown", "touchstart", "focus", "click"].forEach(
+        (eventName) => {
+          btnNao.addEventListener(eventName, dodgeEvent, { passive: false });
+        }
+      );
+
+      document.addEventListener(
+        "mousemove",
+        (event) => {
+          lastPointerX = event.clientX;
+          lastPointerY = event.clientY;
+
+          const rect = btnNao.getBoundingClientRect();
+          const inside =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+
+          if (inside) {
+            const now = performance.now();
+            if (now - lastDodgeTime > 150) {
+              lastDodgeTime = now;
+              moveNaoAway(event.clientX, event.clientY);
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        if (!naoEscaped) return;
+        const rect = btnNao.getBoundingClientRect();
+        const margin = 16;
+        const clampedX = Math.min(Math.max(margin, rect.left), Math.max(margin, window.innerWidth - rect.width - margin));
+        const clampedY = Math.min(Math.max(margin, rect.top), Math.max(margin, window.innerHeight - rect.height - margin));
+        btnNao.style.left = `${Math.round(clampedX)}px`;
+        btnNao.style.top = `${Math.round(clampedY)}px`;
+      });
+    })();
+  </script>
 </body>
 </html>
